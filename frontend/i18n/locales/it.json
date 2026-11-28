@@ -205,7 +205,7 @@
       "company": "Azienda o progetto",
       "service": "Servizio di interesse",
       "message": "Messaggio",
-      "privacy": "Accetto la privacy policy e autorizzo la risposta commerciale.",
+      "privacy": "Ho letto l’informativa sulla privacy.",
       "submit": "Richiedi consulenza",
       "requiredHint": "* Campi obbligatori. Prima risposta entro 24 ore lavorative.",
       "namePlaceholder": "Nome completo",
@@ -220,7 +220,7 @@
         "required": "Campo obbligatorio.",
         "email": "Inserisci un'email valida.",
         "phone": "Inserisci un telefono valido.",
-        "privacy": "Devi accettare la privacy policy.",
+        "privacy": "Conferma di aver letto l’informativa sulla privacy.",
         "service": "Seleziona un servizio.",
         "maxLength": "Massimo 2000 caratteri in questo campo (limite tecnico)."
       }
@@ -241,7 +241,7 @@
     }
   },
   "cookiesBanner": {
-    "message": "Utilizziamo cookie tecnici e analitici per migliorare l'esperienza utente.",
+    "message": "Utilizziamo i cookie e la memoria del browser per ricordare le tue preferenze e facilitare la navigazione.",
     "accept": "Accetta",
     "reject": "Rifiuta",
     "policy": "Vedi cookie policy"

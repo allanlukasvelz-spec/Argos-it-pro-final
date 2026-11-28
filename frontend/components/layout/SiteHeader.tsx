@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { supportedLocales, type Locale } from "@/i18n/config";
+import { priorityLocales, type Locale } from "@/i18n/config";
 import DiagnosticPromoBanner from "@/components/diagnostic/DiagnosticPromoBanner";
 import { useDiagnosticSurveyLauncher } from "@/components/diagnostic/DiagnosticSurveyLauncher";
 import { useI18n } from "@/i18n/useI18n";
@@ -30,7 +30,7 @@ const pillItems: NavItem[] = [
   { href: "/contacto", key: "nav.contact" }
 ];
 
-const quickLocales: Locale[] = ["es", "en", "ca"];
+const quickLocales: readonly Locale[] = priorityLocales;
 
 type Props = {
   showDiagnosticPromo?: boolean;
@@ -39,7 +39,7 @@ type Props = {
 export default function SiteHeader({ showDiagnosticPromo = true }: Props) {
   const pathname = usePathname();
   const router = useRouter();
-  const { locale, setLocale, t } = useI18n();
+  const { locale, locales, setLocale, t } = useI18n();
   const { openDiagnostic } = useDiagnosticSurveyLauncher();
   const [open, setOpen] = useState(false);
   const menuId = "site-navigation-menu";
@@ -88,7 +88,7 @@ export default function SiteHeader({ showDiagnosticPromo = true }: Props) {
               {t(`language.${code}`)}
             </button>
           ))}
-          {supportedLocales
+          {locales
             .filter((code) => !quickLocales.includes(code))
             .map((code) => (
               <button
@@ -223,7 +223,7 @@ export default function SiteHeader({ showDiagnosticPromo = true }: Props) {
                   onChange={(event) => setLocale(event.target.value as Locale)}
                   aria-label={t("language.label")}
                 >
-                  {supportedLocales.map((code) => (
+                  {locales.map((code) => (
                     <option key={code} value={code}>
                       {t(`language.${code}`)}
                     </option>

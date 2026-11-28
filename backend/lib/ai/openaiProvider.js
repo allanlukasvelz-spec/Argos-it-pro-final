@@ -40,6 +40,7 @@ async function generateOpenAiResponse(params) {
     const completion = await openai.chat.completions.create({
       model,
       messages: params.messages,
+      store: false,
       max_tokens: params.maxTokens || DEFAULT_MAX_TOKENS,
       temperature: typeof params.temperature === "number" ? params.temperature : 0.4
     });

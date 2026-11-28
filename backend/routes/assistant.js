@@ -22,14 +22,16 @@ router.get("/health", async (_req, res) => {
       status: "UNAVAILABLE",
       providerConfigured: false,
       provider: h.provider,
-      model: h.model
+      model: h.model,
+      probe: "not_run"
     });
   }
   return res.json({
-    status: "READY",
+    status: "CONFIGURED",
     providerConfigured: true,
     provider: h.provider,
-    model: h.model
+    model: h.model,
+    probe: "not_run"
   });
 });
 

@@ -480,22 +480,30 @@ export default function ContactView() {
             </div>
 
             <div className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
-              <label className="flex items-start gap-3">
+              <div className="flex items-start gap-3">
                 <input
+                  id="contact-privacy"
                   type="checkbox"
                   name="privacy"
                   checked={form.privacy}
                   onChange={(event) => updateField("privacy", event.target.checked)}
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.privacy)}
+                  aria-describedby={errors.privacy ? "contact-privacy-error" : undefined}
                   className="mt-1 h-4 w-4 rounded border-[var(--border-default)] accent-[var(--action-primary)]"
                 />
-                <span className="text-sm text-[var(--text-secondary)]">
-                  {t("contact.form.privacy")}{" "}
+                <div className="text-sm text-[var(--text-secondary)]">
+                  <label htmlFor="contact-privacy">{t("contact.form.privacy")}</label>{" "}
                   <Link href="/privacidad" className="argos-corporate-link">
                     {t("legal.privacy.title")}
                   </Link>
-                </span>
-              </label>
-              {errors.privacy && <p className="mt-1 text-xs text-red-600">{errors.privacy}</p>}
+                </div>
+              </div>
+              {errors.privacy && (
+                <p id="contact-privacy-error" className="mt-1 text-xs text-red-600" role="alert">
+                  {errors.privacy}
+                </p>
+              )}
             </div>
 
             <button type="submit" disabled={status === "loading"} className="argos-corporate-btn-primary">

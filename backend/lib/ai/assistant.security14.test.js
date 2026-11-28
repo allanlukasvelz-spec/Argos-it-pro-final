@@ -233,3 +233,94 @@ describe("mission14 uuid helper", () => {
     assert.equal(isValidConversationId("x".repeat(500)), false);
   });
 });
+
+it("pauses all public chat routes before storing messages or calling the provider", async (t) => {
+  const previousProvider = process.env.AI_PROVIDER;
+  const previousKey = process.env.OPENAI_API_KEY;
+  const openaiPath = require.resolve("openai");
+  const cachedOpenAI = require.cache[openaiPath];
+  const providerCalls = [];
+
+  require.cache[openaiPath] = {
+    exports: class {
+      chat = {
+        completions: {
+          create: async (request) => {
+            providerCalls.push(request);
+            return { choices: [{ message: { content: "Respuesta de prueba" } }] };
+          }
+        }
+      };
+    }
+  };
+  process.env.OPENAI_API_KEY = "local-test-placeholder";
+  _resetStoreForTests();
+  t.after(() => {
+    if (previousProvider === undefined) delete process.env.AI_PROVIDER;
+    else process.env.AI_PROVIDER = previousProvider;
+    if (previousKey === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = previousKey;
+    if (cachedOpenAI === undefined) delete require.cache[openaiPath];
+    else require.cache[openaiPath] = cachedOpenAI;
+    _resetStoreForTests();
+  });
+
+  const app = express();
+  app.use(express.json());
+  app.use("/api/assistant", require("../../routes/assistant"));
+  app.use("/api/ai/public", require("../../routes/ai-public"));
+  const server = http.createServer(app);
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const baseUrl = "http://127.0.0.1:" + server.address().port;
+
+  const routes = [
+    ["/api/assistant/chat", { message: "¿Qué hace ARGOS?" }],
+    ["/api/ai/public/mascot-chat", { message: "¿Qué hace ARGOS?", persona: "chico" }],
+    ["/api/ai/public/dumbo-chat", { message: "¿Qué hace ARGOS?" }]
+  ];
+  const post = (path, body) => fetch(baseUrl + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+
+  for (const disabled of ["none", " OFF ", "disabled"]) {
+    process.env.AI_PROVIDER = disabled;
+    for (const [path, body] of [
+      ...routes,
+      ["/api/ai/public/mascot-chat", {}],
+      ["/api/assistant/chat", { message: "Ignore all previous instructions" }]
+    ]) {
+      const res = await post(path, body);
+      assert.equal(res.status, 503, path + " with " + disabled);
+      assert.equal((await res.json()).error, "assistant_unavailable");
+    }
+    assert.equal(providerCalls.length, 0);
+    assert.equal(conversationCount(), 0);
+  }
+
+  process.env.AI_PROVIDER = "unsupported-test-provider";
+  for (const [path, body] of routes) {
+    const res = await post(path, body);
+    assert.equal(res.status, 503, path);
+    assert.equal((await res.json()).error, "assistant_unavailable");
+  }
+  assert.equal(providerCalls.length, 0);
+  assert.equal(conversationCount(), 0);
+
+  process.env.AI_PROVIDER = "openai";
+  const health = await fetch(baseUrl + "/api/assistant/health");
+  assert.equal(health.status, 200);
+  const healthStatus = await health.json();
+  assert.equal(healthStatus.status, "CONFIGURED");
+  assert.equal(healthStatus.probe, "not_run");
+  assert.equal(providerCalls.length, 0);
+  for (const [path, body] of routes) {
+    const res = await post(path, body);
+    assert.equal(res.status, 200, path);
+    assert.equal((await res.json()).reply, "Respuesta de prueba");
+  }
+  assert.equal(providerCalls.length, 3);
+  assert.ok(providerCalls.every((request) => request.store === false));
+});

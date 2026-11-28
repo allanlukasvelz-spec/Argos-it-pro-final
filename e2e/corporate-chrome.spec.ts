@@ -95,7 +95,7 @@ test.describe("corporate Quiet Authority chrome", () => {
 
     const secondary = page
       .locator(".argos-corp-section--hero .argos-corp-cta-row")
-      .getByRole("link", { name: /Conocer cómo trabajamos|Discover how we work/i });
+      .getByRole("link", { name: /Conocer cómo trabajamos|Learn how we work|Coneixer com treballem/i });
     await expect(secondary).toBeVisible();
     await secondary.click();
     await expect(page).toHaveURL(/\/metodo$/);

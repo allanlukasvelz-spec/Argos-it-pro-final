@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { defaultLocale, localeStorageKey, type Locale } from "@/i18n/config";
-import { dictionaries, isLocale } from "@/i18n/dictionaries";
+import { defaultLocale, getSelectableLocale, localeStorageKey } from "@/i18n/config";
+import { translate } from "@/i18n/dictionaries";
 import ServiceDetailView from "@/components/pages/ServiceDetailView";
 import { getServiceBySlug, serviceDefinitions, type ServiceSlug } from "@/lib/services";
 
@@ -25,17 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const cookieStore = await cookies();
-  const rawCookie = cookieStore.get(localeStorageKey)?.value;
-  const decoded = rawCookie ? decodeURIComponent(rawCookie) : null;
-  const locale: Locale = decoded && isLocale(decoded) ? decoded : defaultLocale;
-  const dict = dictionaries[locale];
-
-  const serviceCopy = (dict.services as Record<string, { title: string; description: string }>)[service.slug];
-  const defaultDesc = (dict.meta as { defaultDescription?: string }).defaultDescription;
+  const locale = getSelectableLocale(cookieStore.get(localeStorageKey)?.value) ?? defaultLocale;
+  const base = `services.${service.slug}`;
 
   return {
-    title: `${serviceCopy?.title ?? "Servicio"} | ARGOS-IT`,
-    description: serviceCopy?.description ?? defaultDesc ?? ""
+    title: `${translate(locale, `${base}.title`, service.slug)} | ARGOS-IT`,
+    description: translate(locale, `${base}.description`, ""),
+    alternates: { canonical: `/servicios/${service.slug}` }
   };
 }
 
