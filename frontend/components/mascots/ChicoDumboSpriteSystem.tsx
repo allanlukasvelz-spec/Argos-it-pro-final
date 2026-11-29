@@ -69,7 +69,8 @@ function usePoseSequence<T extends string>(
     };
   }, [target, resolvePath, reduced]);
 
-  return display;
+  // A non-animated pose must be visible in the same render as the chat state.
+  return reduced ? target : display;
 }
 
 export default function ChicoDumboSpriteSystem() {

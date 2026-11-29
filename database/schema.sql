@@ -304,6 +304,23 @@ CREATE TABLE IF NOT EXISTS client_messages (
   created_at TIMESTAMP DEFAULT NOW()
 );
 
+-- CREATE TABLE IF NOT EXISTS no añade columnas a las tablas de instalaciones previas.
+-- Garantizar las columnas de tenant antes de crear sus índices.
+ALTER TABLE activity_logs
+  ADD COLUMN IF NOT EXISTS organization_id INT REFERENCES organizations(id) ON DELETE SET NULL;
+ALTER TABLE security_logs
+  ADD COLUMN IF NOT EXISTS organization_id INT REFERENCES organizations(id) ON DELETE SET NULL;
+ALTER TABLE form_submissions
+  ADD COLUMN IF NOT EXISTS organization_id INT REFERENCES organizations(id) ON DELETE SET NULL;
+ALTER TABLE client_services
+  ADD COLUMN IF NOT EXISTS organization_id INT REFERENCES organizations(id) ON DELETE SET NULL;
+ALTER TABLE website_audits
+  ADD COLUMN IF NOT EXISTS organization_id INT REFERENCES organizations(id) ON DELETE SET NULL;
+ALTER TABLE client_improvements
+  ADD COLUMN IF NOT EXISTS organization_id INT REFERENCES organizations(id) ON DELETE SET NULL;
+ALTER TABLE client_messages
+  ADD COLUMN IF NOT EXISTS organization_id INT REFERENCES organizations(id) ON DELETE SET NULL;
+
 -- Índices para optimización
 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 CREATE INDEX IF NOT EXISTS idx_organization_members_user ON organization_members(user_id);
