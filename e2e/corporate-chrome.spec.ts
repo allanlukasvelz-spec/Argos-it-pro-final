@@ -34,7 +34,10 @@ test.describe("corporate Quiet Authority chrome", () => {
 
     const dialog = page.locator(".argos-corporate-drawer");
     await expect(dialog).toBeVisible();
-    await expect(dialog.locator(".argos-drawer-block")).toHaveCount(6);
+    await expect(dialog.locator(".argos-drawer-block")).toHaveCount(7);
+    await expect(
+      dialog.getByRole("link", { name: /Proyecto web|Web project|Projecte web/i })
+    ).toBeVisible();
 
     await dialog.getByRole("button", { name: /Método ARGOS|ARGOS Method|Mètode ARGOS/i }).click();
     await expect(dialog.locator(".argos-drawer-method-card")).toBeVisible();
@@ -92,7 +95,7 @@ test.describe("corporate Quiet Authority chrome", () => {
 
     const secondary = page
       .locator(".argos-corp-section--hero .argos-corp-cta-row")
-      .getByRole("link", { name: /Conocer cómo trabajamos|Discover how we work/i });
+      .getByRole("link", { name: /Conocer cómo trabajamos|Learn how we work|Coneixer com treballem/i });
     await expect(secondary).toBeVisible();
     await secondary.click();
     await expect(page).toHaveURL(/\/metodo$/);

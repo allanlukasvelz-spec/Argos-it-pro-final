@@ -1,1 +1,1 @@
-export { default } from "../legal/privacidad/page";
+export { default, metadata } from "../legal/privacidad/page";

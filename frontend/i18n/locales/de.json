@@ -205,7 +205,7 @@
       "company": "Unternehmen oder Projekt",
       "service": "Gewünschte Leistung",
       "message": "Nachricht",
-      "privacy": "Ich akzeptiere die Datenschutzerklärung und erlaube die geschäftliche Rückmeldung.",
+      "privacy": "Ich habe die Datenschutzerklärung gelesen.",
       "submit": "Beratung anfragen",
       "requiredHint": "* Pflichtfelder. Erste Antwort innerhalb eines Werktags.",
       "namePlaceholder": "Vollständiger Name",
@@ -220,7 +220,7 @@
         "required": "Dieses Feld ist erforderlich.",
         "email": "Bitte eine gültige E-Mail eingeben.",
         "phone": "Bitte eine gültige Telefonnummer eingeben.",
-        "privacy": "Sie müssen die Datenschutzerklärung akzeptieren.",
+        "privacy": "Bitte bestätige, dass du die Datenschutzerklärung gelesen hast.",
         "service": "Bitte wählen Sie eine Leistung.",
         "maxLength": "Maximal 2000 Zeichen in diesem Feld (technisches Limit)."
       }
@@ -241,7 +241,7 @@
     }
   },
   "cookiesBanner": {
-    "message": "Wir verwenden technische und analytische Cookies zur Verbesserung der Nutzererfahrung.",
+    "message": "Wir verwenden Cookies und Browserspeicher, um Ihre Einstellungen zu speichern und die Navigation zu erleichtern.",
     "accept": "Akzeptieren",
     "reject": "Ablehnen",
     "policy": "Cookie-Richtlinie ansehen",

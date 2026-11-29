@@ -12,7 +12,8 @@ import {
 import {
   defaultLocale,
   localeStorageKey,
-  supportedLocales,
+  getSelectableLocale,
+  selectableLocales,
   type Locale
 } from "@/i18n/config";
 import { getDictionaryValue, isLocale, translate } from "@/i18n/dictionaries";
@@ -35,28 +36,33 @@ function detectBrowserLocale(): Locale {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale);
+  const [preferredLocale, setPreferredLocale] = useState<Locale>(defaultLocale);
   const [ready, setReady] = useState(false);
+  const locale = getSelectableLocale(preferredLocale) ?? defaultLocale;
 
   useEffect(() => {
     const saved = typeof window !== "undefined"
       ? window.localStorage.getItem(localeStorageKey)
       : null;
     const normalized = saved && isLocale(saved) ? saved : detectBrowserLocale();
-    setLocaleState(normalized);
+    setPreferredLocale(normalized);
     setReady(true);
   }, []);
 
   useEffect(() => {
+    if (!ready) return;
     document.documentElement.lang = locale;
     document.documentElement.setAttribute("data-locale", locale);
+    // Preserve a hidden preference so disabling the limit restores it.
+    if (locale !== preferredLocale) return;
     window.localStorage.setItem(localeStorageKey, locale);
     const maxAge = 60 * 60 * 24 * 365;
-    document.cookie = `${localeStorageKey}=${encodeURIComponent(locale)}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
-  }, [locale]);
+    const secureAttribute = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${localeStorageKey}=${encodeURIComponent(locale)}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secureAttribute}`;
+  }, [locale, preferredLocale, ready]);
 
   const setLocale = useCallback((nextLocale: Locale) => {
-    setLocaleState(nextLocale);
+    if (getSelectableLocale(nextLocale)) setPreferredLocale(nextLocale);
   }, []);
 
   const t = useCallback(
@@ -76,7 +82,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       setLocale,
       t,
       get,
-      locales: supportedLocales
+      locales: selectableLocales
     }),
     [get, locale, ready, setLocale, t]
   );

@@ -1,1 +1,1 @@
-export { default } from "../legal/cookies/page";
+export { default, metadata } from "../legal/cookies/page";

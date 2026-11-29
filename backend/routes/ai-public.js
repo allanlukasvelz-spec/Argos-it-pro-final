@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
-const OpenAI = require("openai");
 const { normalizeChatMessage } = require("../lib/aiMessage");
+const { isProviderConfigured, isProviderDisabled } = require("../lib/ai/provider");
 
 const OPENAI_TIMEOUT_MS = Number(process.env.OPENAI_TIMEOUT_MS || 45000);
 
@@ -38,6 +38,8 @@ function getOpenAIClient() {
     throw err;
   }
 
+  // Lazy-load: top-level require("openai") can block process boot in some local envs.
+  const OpenAI = require("openai");
   return new OpenAI({
     apiKey: process.env.OPENAI_API_KEY,
     timeout: OPENAI_TIMEOUT_MS
@@ -54,6 +56,7 @@ async function completeMascotChat(persona, message) {
   const system = persona === "chico" ? CHICO_SYSTEM : DUMBO_SYSTEM;
   const completion = await openai.chat.completions.create({
     model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+    store: false,
     messages: [
       { role: "system", content: system },
       { role: "user", content: message }
@@ -62,12 +65,24 @@ async function completeMascotChat(persona, message) {
   return completion.choices[0].message.content;
 }
 
+function assistantUnavailable(res) {
+  return res.status(503).json({
+    error: "assistant_unavailable",
+    message:
+      "El asistente no esta disponible ahora mismo. Prueba mas tarde o usa el formulario de contacto del sitio."
+  });
+}
+
 async function handleMascotChat(req, res, persona) {
-  const { message: rawMessage } = req.body;
+  if (isProviderDisabled()) return assistantUnavailable(res);
+
+  const rawMessage = req.body?.message;
   const { ok, error, message } = normalizeChatMessage(rawMessage);
   if (!ok) {
     return res.status(400).json({ error });
   }
+
+  if (!isProviderConfigured()) return assistantUnavailable(res);
 
   try {
     const reply = await completeMascotChat(persona, message);
@@ -75,11 +90,7 @@ async function handleMascotChat(req, res, persona) {
   } catch (err) {
     if (err.code === "NO_OPENAI_KEY") {
       console.warn("[mascot-chat] OPENAI_API_KEY no configurada");
-      return res.status(503).json({
-        error: "assistant_unavailable",
-        message:
-          "El asistente no esta disponible ahora mismo. Prueba mas tarde o usa el formulario de contacto del sitio."
-      });
+      return assistantUnavailable(res);
     }
     if (openaiTimedOut(err)) {
       console.error("[mascot-chat] timeout / conexion OpenAI");
@@ -89,13 +100,15 @@ async function handleMascotChat(req, res, persona) {
           "El asistente tardo demasiado en responder. Prueba mas tarde o usa el formulario de contacto del sitio."
       });
     }
-    console.error("[mascot-chat]", err);
+    console.error("[mascot-chat] fallo del proveedor");
     return res.status(500).json({ error: "Error procesando solicitud" });
   }
 }
 
 /** POST body: { message, persona: "dumbo" | "chico" } */
 router.post("/mascot-chat", (req, res) => {
+  if (isProviderDisabled()) return assistantUnavailable(res);
+
   const raw = req.body?.persona;
   const persona = typeof raw === "string" ? raw.toLowerCase().trim() : "";
   if (persona !== "dumbo" && persona !== "chico") {

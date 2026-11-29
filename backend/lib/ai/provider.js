@@ -14,12 +14,20 @@ class AiProviderError extends Error {
   }
 }
 
+function readProviderSetting() {
+  return String(process.env.AI_PROVIDER || "").trim().toLowerCase();
+}
+
+function isProviderDisabled(setting = readProviderSetting()) {
+  return setting === "none" || setting === "off" || setting === "disabled";
+}
+
 /**
  * @returns {"openai"|"none"|string}
  */
 function resolveProviderName() {
-  const raw = String(process.env.AI_PROVIDER || "").trim().toLowerCase();
-  if (raw === "none" || raw === "off" || raw === "disabled") return "none";
+  const raw = readProviderSetting();
+  if (isProviderDisabled(raw)) return "none";
   if (raw === "openai" || raw === "") {
     if (process.env.OPENAI_API_KEY) return "openai";
     if (raw === "openai") return "openai";
@@ -66,6 +74,7 @@ async function generateResponse(params) {
 
 module.exports = {
   AiProviderError,
+  isProviderDisabled,
   resolveProviderName,
   isProviderConfigured,
   getConfiguredModel,

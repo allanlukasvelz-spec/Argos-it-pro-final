@@ -49,14 +49,19 @@ export default function Register() {
     <ArgosPageShell variant="portal">
     <div className="flex min-h-screen items-center justify-center px-5">
       <div className="w-full max-w-md rounded-lg border border-[#E5E7EB] bg-white p-8 shadow-xl shadow-[#0B1E33]/10">
-        <h1 className="mb-2 text-center text-3xl font-bold text-[#0B1E33]">
+        <h1 id="register-title" className="mb-2 text-center text-3xl font-bold text-[#0B1E33]">
           Crear cuenta ARGOS-IT
         </h1>
         <p className="mb-6 text-center text-[#4B5563]">
           Registra tu empresa para acceder al portal de mejoras y soporte.
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-4"
+          aria-labelledby="register-title"
+          aria-describedby="register-privacy"
+        >
           <label htmlFor="register-name" className="sr-only">
             Nombre
           </label>
@@ -111,6 +116,13 @@ export default function Register() {
             required
             className="w-full rounded border border-[#E5E7EB] bg-white p-3 text-[#07111F] outline-none focus:border-[#2563EB]"
           />
+
+          <p id="register-privacy" className="text-sm text-[#4B5563]">
+            Consulta cómo se tratan tus datos en la{" "}
+            <Link href="/privacidad" className="text-[#1D4ED8] underline">
+              política de privacidad
+            </Link>.
+          </p>
 
           <button
             type="submit"
