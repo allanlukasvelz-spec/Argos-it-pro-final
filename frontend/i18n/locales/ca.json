@@ -318,7 +318,7 @@
       "company": "Empresa o projecte",
       "service": "Servei d'interès",
       "message": "Missatge",
-      "privacy": "Accepto la política de privacitat i autoritzo la resposta comercial.",
+      "privacy": "He llegit la política de privacitat.",
       "submit": "Sol·licitar consulta",
       "requiredHint": "* Camps obligatoris. Resposta inicial en menys de 24 hores laborables.",
       "namePlaceholder": "Nom complet",
@@ -333,7 +333,7 @@
         "required": "Aquest camp és obligatori.",
         "email": "Introdueix un email vàlid.",
         "phone": "Introdueix un telèfon vàlid.",
-        "privacy": "Has d'acceptar la política de privacitat.",
+        "privacy": "Confirma que has llegit la política de privacitat.",
         "service": "Selecciona un servei.",
         "maxLength": "Com a màxim 2000 caràcters en aquest camp (límit tècnic)."
       },
@@ -365,7 +365,7 @@
   },
   "cookiesBanner": {
     "title": "Preferències de cookies",
-    "message": "Utilitzem cookies tècniques i analítiques per millorar l'experiència. Pots acceptar o rebutjar les no essencials.",
+    "message": "Fem servir cookies i l’emmagatzematge del navegador per recordar les teves preferències i facilitar la navegació.",
     "accept": "Acceptar",
     "reject": "Rebutjar",
     "policy": "Veure política de cookies"

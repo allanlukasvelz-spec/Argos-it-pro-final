@@ -7,9 +7,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import CorporateHeaderBanner from "@/components/corporate/CorporateHeaderBanner";
 import CorporateNavDrawer from "@/components/corporate/CorporateNavDrawer";
 import { useI18n } from "@/i18n/useI18n";
-import type { Locale } from "@/i18n/config";
-
-const headerLocales: Locale[] = ["es", "en", "ca"];
+import { priorityLocales } from "@/i18n/config";
 
 /**
  * Header quirúrgico Quiet Authority:
@@ -68,7 +66,7 @@ export default function CorporateHeader() {
 
         <div className="argos-corporate-header__controls">
           <div className="argos-corporate-header__langs notranslate" aria-label={t("language.label")}>
-            {headerLocales.map((code) => (
+            {priorityLocales.map((code) => (
               <button
                 key={code}
                 type="button"

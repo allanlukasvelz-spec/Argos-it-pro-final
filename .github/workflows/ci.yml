@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - main
+      - feature/argos-multitenant-platform
 
   push:
     branches:
@@ -14,7 +15,7 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
 
     services:
@@ -76,4 +77,17 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: E2E tests
+        id: e2e
         run: CI=1 npm run test:e2e
+
+      - name: Upload visual comparison failures
+        if: failure() && steps.e2e.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-regression-comparisons
+          path: |
+            test-results/00-visual-regression*/**/*-actual.png
+            test-results/00-visual-regression*/**/*-expected.png
+            test-results/00-visual-regression*/**/*-diff.png
+          if-no-files-found: ignore
+          retention-days: 3

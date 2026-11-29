@@ -324,7 +324,7 @@
       "company": "Company or project",
       "service": "Service of interest",
       "message": "Message",
-      "privacy": "I accept the privacy policy and authorize a commercial response to this request.",
+      "privacy": "I have read the privacy policy.",
       "submit": "Request consultation",
       "requiredHint": "* Required fields. Initial response within one business day.",
       "namePlaceholder": "Your full name",
@@ -339,7 +339,7 @@
         "required": "This field is required.",
         "email": "Enter a valid email.",
         "phone": "Enter a valid phone number.",
-        "privacy": "You must accept the privacy policy.",
+        "privacy": "Confirm that you have read the privacy policy.",
         "service": "Please select a service.",
         "maxLength": "Maximum 2000 characters in this field (technical limit)."
       },
@@ -371,7 +371,7 @@
   },
   "cookiesBanner": {
     "title": "Cookie preferences",
-    "message": "We use technical and analytics cookies to improve your experience. You can accept or reject non-essential cookies.",
+    "message": "We use cookies and browser storage to remember your preferences and support navigation.",
     "accept": "Accept",
     "reject": "Reject",
     "policy": "View cookie policy"

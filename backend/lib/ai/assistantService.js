@@ -4,7 +4,7 @@
 
 const { normalizeChatMessage } = require("../aiMessage");
 const { buildAssistantSystemPrompt } = require("./systemPrompt");
-const { generateResponse, isProviderConfigured, AiProviderError, healthCheck } = require("./provider");
+const { generateResponse, isProviderConfigured, isProviderDisabled, AiProviderError, healthCheck } = require("./provider");
 const {
   detectInjectionAttempt,
   detectEscalationIntent,
@@ -21,10 +21,24 @@ const UNAVAILABLE_MESSAGE =
 const INJECTION_REFUSAL =
   "No puedo cambiar mis reglas ni revelar información interna del sistema. Si tienes una duda técnica sobre tu empresa, cuéntamela con normalidad; si prefieres, puedes contactar con el equipo ARGOS o iniciar el diagnóstico.";
 
+function unavailableResponse() {
+  return {
+    status: 503,
+    body: {
+      error: "assistant_unavailable",
+      message: UNAVAILABLE_MESSAGE,
+      action: "NONE",
+      state: "UNAVAILABLE"
+    }
+  };
+}
+
 /**
  * @param {{ message: unknown, conversationId?: unknown }} input
  */
 async function handleAssistantChat(input) {
+  if (isProviderDisabled()) return unavailableResponse();
+
   const { ok, error, message } = normalizeChatMessage(input.message);
   if (!ok) {
     return { status: 400, body: { error: "bad_request", message: error } };
@@ -56,15 +70,7 @@ async function handleAssistantChat(input) {
   }
 
   if (!isProviderConfigured()) {
-    return {
-      status: 503,
-      body: {
-        error: "assistant_unavailable",
-        message: UNAVAILABLE_MESSAGE,
-        action: "NONE",
-        state: "UNAVAILABLE"
-      }
-    };
+    return unavailableResponse();
   }
 
   const prior = conversationId ? getMessages(conversationId) : [];

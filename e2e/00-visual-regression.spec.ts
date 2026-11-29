@@ -45,6 +45,15 @@ test.describe("visual regression baseline (21.1)", () => {
 
   test("contacto /contacto", async ({ page }) => {
     await gotoStable(page, "/contacto");
+    await expect(page.getByRole("heading", { name: "Solicitar consulta técnica", level: 1 })).toBeVisible();
+
+    const form = page.locator("form");
+    const privacy = form.getByRole("checkbox", { name: "He leído la política de privacidad.", exact: true });
+    await expect(privacy).toBeVisible();
+    await expect(privacy).not.toBeChecked();
+    await expect(form.getByRole("link", { name: "Política de privacidad", exact: true }))
+      .toHaveAttribute("href", "/privacidad");
+
     await expect(page).toHaveScreenshot("contacto.png", screenshotOptions);
   });
 
