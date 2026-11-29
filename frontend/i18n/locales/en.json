@@ -374,7 +374,8 @@
     "message": "We use cookies and browser storage to remember your preferences and support navigation.",
     "accept": "Accept",
     "reject": "Reject",
-    "policy": "View cookie policy"
+    "policy": "View cookie policy",
+    "change": "Change cookie preferences"
   },
   "footer": {
     "tagline": "Professional IT consulting for companies and teams that need stability, security and continuity.",

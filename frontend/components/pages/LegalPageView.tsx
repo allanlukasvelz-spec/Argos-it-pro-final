@@ -40,7 +40,7 @@ export default function LegalPageView({ type }: Props) {
               className="mt-6 rounded-md border border-[#39F4FF] px-4 py-2 text-sm font-bold text-[#39F4FF] transition hover:bg-[#39F4FF]/10"
               onClick={reopenCookiePreferences}
             >
-              {t("cookiesBanner.title")}
+              {t("cookiesBanner.change")}
             </button>
           )}
         </div>

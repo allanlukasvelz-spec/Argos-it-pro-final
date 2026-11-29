@@ -244,7 +244,8 @@
     "message": "Utilizziamo i cookie e la memoria del browser per ricordare le tue preferenze e facilitare la navigazione.",
     "accept": "Accetta",
     "reject": "Rifiuta",
-    "policy": "Vedi cookie policy"
+    "policy": "Vedi cookie policy",
+    "change": "Modifica le preferenze sui cookie"
   },
   "footer": {
     "tagline": "Consulenza IT professionale per aziende che richiedono stabilità, sicurezza e continuità.",

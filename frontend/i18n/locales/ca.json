@@ -368,7 +368,8 @@
     "message": "Fem servir cookies i l’emmagatzematge del navegador per recordar les teves preferències i facilitar la navegació.",
     "accept": "Acceptar",
     "reject": "Rebutjar",
-    "policy": "Veure política de cookies"
+    "policy": "Veure política de cookies",
+    "change": "Canviar preferències de galetes"
   },
   "footer": {
     "tagline": "Consultoria informàtica professional per a empreses que necessiten estabilitat, seguretat i continuïtat.",

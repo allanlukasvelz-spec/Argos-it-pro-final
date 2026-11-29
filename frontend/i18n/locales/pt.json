@@ -244,7 +244,8 @@
     "message": "Utilizamos cookies e o armazenamento do navegador para guardar as suas preferências e facilitar a navegação.",
     "accept": "Aceitar",
     "reject": "Rejeitar",
-    "policy": "Ver política de cookies"
+    "policy": "Ver política de cookies",
+    "change": "Alterar preferências de cookies"
   },
   "footer": {
     "tagline": "Consultoria informática profissional para empresas que precisam de estabilidade, segurança e continuidade.",

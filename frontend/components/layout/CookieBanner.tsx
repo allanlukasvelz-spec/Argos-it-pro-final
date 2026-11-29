@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/useI18n";
 
 const COOKIE_KEY = "argos_cookie_preferences_v1";
-const COOKIE_PREFERENCES_EVENT = "argos:reopen-cookie-banner";
+export const COOKIE_PREFERENCES_EVENT = "argos:reopen-cookie-banner";
 
 export function reopenCookiePreferences() {
   window.dispatchEvent(new Event(COOKIE_PREFERENCES_EVENT));
